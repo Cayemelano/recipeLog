@@ -1,0 +1,29 @@
+<header class="header">
+  <div class="container header__inner">
+    <a class="brand" routerLink="/">
+      <span class="brand__mark" aria-hidden="true">R</span>
+      <span class="brand__name">Recipes<em>Log</em></span>
+    </a>
+
+    <nav class="nav" aria-label="Principal">
+      <a
+        class="nav__link"
+        routerLink="/"
+        routerLinkActive="nav__link--active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        ariaCurrentWhenActive="page"
+      >
+        Inicio
+      </a>
+      <a
+        class="nav__link"
+        routerLink="/favoritos"
+        routerLinkActive="nav__link--active"
+        ariaCurrentWhenActive="page"
+      >
+        Favoritos
+        <span class="count" [class.count--empty]="!likedCount()">{{ likedCount() }}</span>
+      </a>
+    </nav>
+  </div>
+</header>

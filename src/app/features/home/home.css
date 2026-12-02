@@ -1,0 +1,15 @@
+.hero { padding: 4.5rem 0 3.5rem; text-align: center; }
+.hero__eyebrow {
+  margin: 0 0 1rem; font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-strong);
+}
+.hero__title {
+  margin: 0 auto; max-width: 18ch;
+  font-family: var(--font-serif); font-weight: 500; line-height: 1.08;
+  font-size: clamp(2.3rem, 5vw, 3.75rem); color: var(--ink);
+}
+.hero__title em { font-style: italic; color: var(--accent-strong); }
+.hero__lead { margin: 1.25rem auto 0; max-width: 56ch; color: var(--muted); font-size: 1.05rem; line-height: 1.6; }
+
+.content { padding-bottom: 5rem; }
+.hero--compact { padding: 3.5rem 0 2.5rem; }

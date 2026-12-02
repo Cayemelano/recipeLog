@@ -1,0 +1,13 @@
+:host { display: flex; flex-direction: column; min-height: 100vh; }
+main { flex: 1; }
+.footer { border-top: 1px solid var(--border); background: var(--surface); }
+.footer__inner {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
+  padding-block: 1.5rem; font-size: 0.82rem; color: var(--muted);
+}
+.footer__links { display: flex; gap: 1.25rem; }
+.footer__links a, .footer__links button {
+  padding: 0; border: 0; background: none; cursor: pointer;
+  font: inherit; color: var(--muted); text-decoration: none;
+}
+.footer__links a:hover, .footer__links button:hover { color: var(--ink); text-decoration: underline; }

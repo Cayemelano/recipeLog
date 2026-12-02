@@ -1,0 +1,45 @@
+@if (!consent.videosAllowed()) {
+  <div class="fallback" role="status">
+    <svg class="fallback__icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 3a9 9 0 1 0 9 9 4 4 0 0 1-4-4 4 4 0 0 1-4-4 1 1 0 0 0-1-1z" />
+      <circle cx="8.5" cy="11.5" r="1" /><circle cx="12" cy="16" r="1" /><circle cx="15.5" cy="13" r="1" />
+    </svg>
+    <p class="fallback__title">Vídeo de YouTube</p>
+    <p class="fallback__text">
+      Al reproducirlo, YouTube puede instalar cookies en tu navegador. Necesitamos tu permiso.
+    </p>
+    <button type="button" class="fallback__link" (click)="consent.accept()">
+      Aceptar y reproducir
+    </button>
+    <a class="fallback__secondary" [href]="sourceUrl()" target="_blank" rel="noopener noreferrer">
+      o verlo directamente en YouTube
+    </a>
+  </div>
+} @else if (failed()) {
+  <div class="fallback" role="status">
+    <svg class="fallback__icon" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="M10 9.5v5l4-2.5z" />
+      <path d="M3 3l18 18" />
+    </svg>
+    <p class="fallback__title">Este vídeo no se puede reproducir aquí</p>
+    <p class="fallback__text">
+      El autor no permite verlo fuera de YouTube. La receta completa sigue
+      disponible en esta ficha.
+    </p>
+    <a class="fallback__link" [href]="sourceUrl()" target="_blank" rel="noopener noreferrer">
+      Ver en YouTube
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M18 14v5H5V6h5" /></svg>
+    </a>
+  </div>
+} @else {
+  <iframe
+    #frame
+    [src]="embedUrl() | safeResourceUrl"
+    [title]="video().title"
+    (load)="onLoad()"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share"
+    allowfullscreen
+  ></iframe>
+}

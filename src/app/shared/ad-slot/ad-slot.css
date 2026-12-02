@@ -1,0 +1,16 @@
+:host { display: block; }
+.ad {
+  margin-block: 2rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+  /* Reserva altura para que la página no salte cuando llega el anuncio. */
+  min-height: 120px;
+}
+.ad__label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}

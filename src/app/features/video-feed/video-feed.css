@@ -1,0 +1,86 @@
+:host { display: block; }
+.feed { scroll-margin-top: 5.5rem; }
+
+.feed__header {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+.eyebrow {
+  margin: 0 0 0.4rem; font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-strong);
+}
+.feed__title { margin: 0; font-family: var(--font-serif); font-size: 2rem; font-weight: 600; color: var(--ink); }
+.feed__count {
+  margin-left: 0.35rem; font-family: var(--font-sans); font-size: 0.85rem; font-weight: 500;
+  color: var(--muted); vertical-align: middle;
+}
+
+.search {
+  position: relative; display: flex; align-items: center;
+  width: min(100%, 340px);
+}
+.search svg {
+  position: absolute; left: 0.9rem; width: 1rem; height: 1rem;
+  fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round;
+}
+.search input {
+  width: 100%; padding: 0.7rem 1rem 0.7rem 2.5rem;
+  border: 1px solid var(--border); border-radius: 999px; background: var(--surface);
+  font: inherit; font-size: 0.88rem; color: var(--ink); transition: border-color 0.2s ease;
+}
+.search input:focus { outline: none; border-color: var(--accent-strong); }
+
+.toolbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  padding: 1rem 0 1.25rem; margin-bottom: 1.75rem;
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+}
+.chips { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.chip {
+  padding: 0.42rem 0.95rem; border: 1px solid var(--border); border-radius: 999px; cursor: pointer;
+  background: var(--surface); color: var(--ink); font: inherit; font-size: 0.82rem; font-weight: 500;
+  transition: all 0.2s ease;
+}
+.chip:hover { border-color: var(--ink); }
+.chip--active { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+
+.grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+
+.empty {
+  grid-column: 1 / -1; padding: 4rem 1rem; text-align: center; color: var(--muted);
+  border: 1px dashed var(--border); border-radius: var(--radius);
+}
+.empty svg { width: 2.5rem; height: 2.5rem; fill: none; stroke: var(--accent-strong); stroke-width: 1.5; }
+.empty h3 { margin: 0.75rem 0 0.4rem; font-family: var(--font-serif); font-size: 1.5rem; color: var(--ink); }
+.empty p { margin: 0; }
+.empty__cta {
+  display: inline-block; margin-top: 1.25rem; padding: 0.65rem 1.3rem; border: 0; border-radius: 999px;
+  background: var(--ink); color: #fff; font: inherit; font-size: 0.88rem; font-weight: 600;
+  text-decoration: none; cursor: pointer;
+}
+
+.selects { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.select select {
+  appearance: none; padding: 0.45rem 2rem 0.45rem 0.9rem; cursor: pointer;
+  border: 1px solid var(--border); border-radius: 999px; font: inherit; font-size: 0.82rem; color: var(--ink);
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b6f7a' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0.7rem center / 0.9rem;
+}
+.select select:focus { outline: none; border-color: var(--accent-strong); }
+
+.pagination {
+  margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.pagination__info { margin: 0; font-size: 0.85rem; color: var(--muted); }
+.pagination__pages { display: flex; align-items: center; gap: 0.35rem; }
+.pg {
+  min-width: 2.4rem; height: 2.4rem; padding: 0 0.5rem; display: grid; place-items: center;
+  border: 1px solid var(--border); border-radius: 999px; background: var(--surface); cursor: pointer;
+  font: inherit; font-size: 0.88rem; font-weight: 500; color: var(--ink); transition: all 0.2s ease;
+}
+.pg:hover:not(:disabled):not(.pg--active) { border-color: var(--ink); }
+.pg:disabled { opacity: 0.35; cursor: default; }
+.pg--active { background: var(--ink); border-color: var(--ink); color: #fff; cursor: default; }
+.pg--gap { border: 0; background: none; cursor: default; color: var(--muted); }
+.pg svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

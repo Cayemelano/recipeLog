@@ -1,0 +1,92 @@
+<article class="container policy">
+  <p class="eyebrow">Privacidad</p>
+  <h1>Política de cookies</h1>
+  <p class="lead">
+    RecipesLog no usa cookies propias de publicidad ni de analítica. La web se financia con anuncios
+    de Google AdSense. Esto es todo lo que se guarda o se carga en tu navegador:
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Qué</th>
+        <th scope="col">Quién</th>
+        <th scope="col">Para qué</th>
+        <th scope="col">¿Requiere permiso?</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>recipeslog.likes</code> (almacenamiento local)</td>
+        <td>RecipesLog</td>
+        <td>Recordar tus recetas favoritas. No sale de tu navegador.</td>
+        <td>No, es necesario para la función que pides</td>
+      </tr>
+      <tr>
+        <td><code>recipeslog.consent</code> (almacenamiento local)</td>
+        <td>RecipesLog</td>
+        <td>Recordar la decisión que tomes en este aviso.</td>
+        <td>No, es técnico</td>
+      </tr>
+      <tr>
+        <td>Cookies del reproductor</td>
+        <td>YouTube (Google)</td>
+        <td>
+          Reproducir los vídeos. Usamos el dominio <code>youtube-nocookie.com</code>, que no instala
+          cookies hasta que pulsas reproducir.
+        </td>
+        <td>Sí. Sin tu permiso los vídeos no se cargan</td>
+      </tr>
+      <tr>
+        <td>Cookies de publicidad</td>
+        <td>Google AdSense y sus socios publicitarios</td>
+        <td>
+          Mostrar anuncios, medir su rendimiento y, si lo permites, personalizarlos según tus
+          intereses.
+        </td>
+        <td>
+          Sí. Lo gestiona el aviso de privacidad de Google que aparece en tu primera visita. Si no
+          das permiso, los anuncios que veas no estarán personalizados
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    Puedes cambiar tu decisión sobre la publicidad en cualquier momento con el enlace «Privacidad de
+    anuncios» del pie de página. Más información sobre
+    <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">cómo usa Google los datos de las webs que usan sus servicios</a>.
+  </p>
+
+  <p>
+    Las portadas de los vídeos se descargan del servidor de imágenes de YouTube
+    (<code>i.ytimg.com</code>) como imágenes normales: ese servidor recibe tu dirección IP, como
+    cualquier web que visitas, pero no instala cookies. Las tipografías se sirven desde la propia
+    web, sin pasar por servicios externos.
+  </p>
+
+  <section class="current">
+    <h2>Tu elección actual</h2>
+    <p>
+      @switch (consent.status()) {
+        @case ('accepted') { Has aceptado los vídeos de YouTube. }
+        @case ('rejected') { Solo se usa lo necesario: los vídeos de YouTube no se cargan. }
+        @default { Todavía no has elegido. }
+      }
+    </p>
+    <div class="actions">
+      <button type="button" class="btn btn--ghost" (click)="consent.reject()" [disabled]="consent.status() === 'rejected'">
+        Solo necesarias
+      </button>
+      <button type="button" class="btn btn--primary" (click)="consent.accept()" [disabled]="consent.status() === 'accepted'">
+        Aceptar vídeos de YouTube
+      </button>
+    </div>
+  </section>
+
+  <p class="note">
+    Para borrar los datos de RecipesLog, elimina los datos del sitio desde la configuración de tu
+    navegador. Las cookies de YouTube se rigen por la
+    <a href="https://policies.google.com/technologies/cookies" target="_blank" rel="noopener noreferrer">política de Google</a>.
+  </p>
+</article>

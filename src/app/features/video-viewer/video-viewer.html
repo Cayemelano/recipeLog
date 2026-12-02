@@ -1,0 +1,113 @@
+<div class="backdrop" (click)="close.emit()"></div>
+
+<div class="panel">
+  <div class="player">
+    @if (hasPrevious()) {
+      <button type="button" class="nav nav--prev" (click)="previous.emit()" aria-label="Receta anterior">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+    }
+    <div class="frame">
+      <app-embed-player [video]="video()" [autoplay]="true" />
+    </div>
+    @if (hasNext()) {
+      <button type="button" class="nav nav--next" (click)="next.emit()" aria-label="Receta siguiente">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+    }
+  </div>
+
+  <aside class="details">
+    <button #closeBtn type="button" class="close" (click)="close.emit()" aria-label="Cerrar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+
+    <p class="eyebrow">{{ video().category }}</p>
+    <h2 class="title">{{ video().title }}</h2>
+    <p class="author">
+      Vídeo de <strong>{{ video().author }}</strong> en
+      <a [href]="sourceUrl()" target="_blank" rel="noopener noreferrer">YouTube</a>
+      · {{ video().views | compactNumber }} visualizaciones
+    </p>
+    <p class="summary">{{ recipe().summary }}</p>
+
+    @if (tags().length) {
+      <ul class="tags">
+        @for (tag of tags(); track tag) {
+          <li>{{ tag }}</li>
+        }
+      </ul>
+    }
+
+    <dl class="facts">
+      <div>
+        <dt>Tiempo</dt>
+        <dd>{{ recipe().prepMinutes }} min</dd>
+        @if (recipe().restLabel) {
+          <dd class="facts__sub">+ {{ recipe().restLabel }}</dd>
+        }
+      </div>
+      <div>
+        <dt>Dificultad</dt>
+        <dd>{{ recipe().difficulty }}</dd>
+      </div>
+      <div>
+        <dt>Raciones</dt>
+        <dd class="stepper">
+          <button type="button" (click)="changeServings(-1)" [disabled]="servings() <= 1" aria-label="Menos raciones">−</button>
+          <output aria-live="polite">{{ servings() }}</output>
+          <button type="button" (click)="changeServings(1)" [disabled]="servings() >= 12" aria-label="Más raciones">+</button>
+        </dd>
+      </div>
+    </dl>
+
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" [attr.aria-selected]="tab() === 'ingredients'" (click)="tab.set('ingredients')">
+        Ingredientes <span>{{ ingredients().length }}</span>
+      </button>
+      <button type="button" role="tab" [attr.aria-selected]="tab() === 'steps'" (click)="tab.set('steps')">
+        Preparación <span>{{ recipe().steps.length }}</span>
+      </button>
+    </div>
+
+    @if (tab() === 'ingredients') {
+      <ul class="ingredients" role="tabpanel">
+        @for (line of ingredients(); track $index) {
+          <li>
+            <label [class.done]="checked().has($index)">
+              <input type="checkbox" [checked]="checked().has($index)" (change)="toggleChecked($index)" />
+              <span>{{ line }}</span>
+            </label>
+          </li>
+        }
+      </ul>
+      <button type="button" class="link-btn" (click)="copyShoppingList()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" /></svg>
+        {{ copied() ? '¡Lista copiada!' : 'Copiar lista de la compra' }}
+      </button>
+      <p class="note">Marca lo que ya tienes en casa: no se incluirá en la lista.</p>
+    } @else {
+      <ol class="steps" role="tabpanel">
+        @for (step of recipe().steps; track $index) {
+          <li>{{ step }}</li>
+        }
+      </ol>
+    }
+
+    <aside class="tip">
+      <p class="tip__label">El truco de RecipesLog</p>
+      <p>{{ recipe().tip }}</p>
+    </aside>
+
+    <div class="actions">
+      <button type="button" class="btn btn--like" [class.btn--liked]="liked()" [attr.aria-pressed]="liked()" (click)="toggleLike()">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" />
+        </svg>
+        {{ liked() ? 'En favoritos' : 'Guardar en favoritos' }}
+      </button>
+    </div>
+
+    <p class="hint">Usa <kbd>←</kbd> <kbd>→</kbd> para cambiar de receta y <kbd>Esc</kbd> para cerrar.</p>
+  </aside>
+</div>

@@ -1,0 +1,133 @@
+<section class="feed" aria-labelledby="feed-title" #top>
+  <header class="feed__header">
+    <div>
+      @if (eyebrow()) {
+        <p class="eyebrow">{{ eyebrow() }}</p>
+      }
+      <h2 id="feed-title" class="feed__title">
+        {{ heading() }} <span class="feed__count">{{ filtered().length }}</span>
+      </h2>
+    </div>
+
+    @if (videos().length) {
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4 4" /></svg>
+        <span class="visually-hidden">Buscar recetas</span>
+        <input type="search" placeholder="Busca un plato o ingrediente…" [value]="query()" (input)="onSearch($event)" />
+      </label>
+    }
+  </header>
+
+  @if (videos().length) {
+    <div class="toolbar">
+      <div class="chips" role="group" aria-label="Filtros rápidos">
+        @for (f of quickFilters; track f.value) {
+          <button
+            type="button"
+            class="chip"
+            [class.chip--active]="quick() === f.value"
+            [attr.aria-pressed]="quick() === f.value"
+            (click)="setQuick(f.value)"
+          >
+            {{ f.label }}
+          </button>
+        }
+      </div>
+
+      <div class="selects">
+        <label class="select">
+          <span class="visually-hidden">Categoría</span>
+          <select [value]="category()" (change)="onCategory($event)">
+            <option value="all">Todas las categorías</option>
+            @for (c of categories(); track c) {
+              <option [value]="c">{{ c }}</option>
+            }
+          </select>
+        </label>
+        <label class="select">
+          <span class="visually-hidden">Ordenar por</span>
+          <select [value]="sort()" (change)="onSort($event)">
+            @for (o of sortOptions; track o.value) {
+              <option [value]="o.value">{{ o.label }}</option>
+            }
+          </select>
+        </label>
+      </div>
+    </div>
+  }
+
+  <div class="grid">
+    @for (video of paged(); track video.id) {
+      <app-video-card
+        [video]="video"
+        [playing]="playingId() === video.id"
+        (play)="playingId.set(video.id)"
+        (expand)="openViewer(video.id)"
+      />
+    } @empty {
+      <div class="empty">
+        @if (favoritesMode() && !videos().length) {
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" />
+          </svg>
+          <h3>Todavía no has guardado ninguna receta</h3>
+          <p>Pulsa el corazón de cualquier vídeo y la tendrás siempre a mano aquí.</p>
+          <a class="empty__cta" routerLink="/">Explorar recetas</a>
+        } @else {
+          <h3>Sin resultados</h3>
+          <p>Ninguna receta coincide con los filtros seleccionados.</p>
+          @if (hasActiveFilters()) {
+            <button type="button" class="empty__cta" (click)="clearFilters()">Limpiar filtros</button>
+          }
+        }
+      </div>
+    }
+  </div>
+
+  @if (paged().length) {
+    <app-ad-slot [slot]="adSlot" />
+  }
+
+  @if (pageCount() > 1) {
+    <nav class="pagination" aria-label="Paginación">
+      <p class="pagination__info">
+        Mostrando {{ range().start }}–{{ range().end }} de {{ range().total }} recetas
+      </p>
+      <div class="pagination__pages">
+        <button type="button" class="pg pg--arrow" (click)="goToPage(page() - 1)" [disabled]="page() === 1" aria-label="Página anterior">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        @for (p of pageItems(); track $index) {
+          @if (p === null) {
+            <span class="pg pg--gap" aria-hidden="true">…</span>
+          } @else {
+            <button
+              type="button"
+              class="pg"
+              [class.pg--active]="p === page()"
+              [attr.aria-current]="p === page() ? 'page' : null"
+              [attr.aria-label]="'Página ' + p"
+              (click)="goToPage(p)"
+            >
+              {{ p }}
+            </button>
+          }
+        }
+        <button type="button" class="pg pg--arrow" (click)="goToPage(page() + 1)" [disabled]="page() === pageCount()" aria-label="Página siguiente">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
+      </div>
+    </nav>
+  }
+</section>
+
+@if (expandedVideo(); as video) {
+  <app-video-viewer
+    [video]="video"
+    [hasPrevious]="hasPrevious()"
+    [hasNext]="hasNext()"
+    (close)="expandedId.set(null)"
+    (previous)="step(-1)"
+    (next)="step(1)"
+  />
+}

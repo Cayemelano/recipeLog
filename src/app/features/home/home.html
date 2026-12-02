@@ -1,0 +1,14 @@
+<section class="hero">
+  <div class="container">
+    <p class="hero__eyebrow">Cocina en minutos</p>
+    <h1 class="hero__title">Recetas que se ven en un minuto <em>y se cocinan hoy</em>.</h1>
+    <p class="hero__lead">
+      Vídeos cortos de YouTube seleccionados uno a uno. Cada uno viene con su ficha:
+      ingredientes ajustables a tus raciones, pasos claros y un truco de la casa.
+    </p>
+  </div>
+</section>
+
+<div class="container content">
+  <app-video-feed [videos]="videos()" eyebrow="Recetario" heading="Todas las recetas" />
+</div>
